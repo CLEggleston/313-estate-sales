@@ -46,10 +46,10 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .nav{display:flex;align-items:center;gap:20px;min-height:84px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand img{width:64px;height:64px}
-.brand strong{display:block;font:700 22px/1.1 var(--serif);color:var(--green)}
+.brand strong{display:block;font:700 22px/1.1 var(--serif);color:var(--green);white-space:nowrap}
 .brand span{display:block;font:700 italic 13px/1.3 var(--serif);color:var(--ink);margin-top:3px}
 .menu{margin-left:auto;display:flex;align-items:center;gap:26px}
-.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:16px}
+.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:16px;white-space:nowrap}
 .menu a:not(.btn):hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
 .menu .btn{color:#fff;min-height:46px;padding:10px 18px}
 .menuBtn{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center}
@@ -154,7 +154,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .aboutGrid{grid-template-columns:260px 1fr;gap:36px}
   .serviceWrap{grid-template-columns:1fr;gap:28px}
 }
-@media (max-width:860px){
+@media (max-width:1100px){
   .menuBtn{display:flex}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;box-shadow:0 12px 24px rgba(15,17,16,.08)}
   .menu.open{display:flex}
@@ -200,7 +200,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
       <a href="#sales">Upcoming Sales</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#updates">Sale Notices</a>
+      <a href="#updates">Join Our Email List</a>
       <a href="#contact" class="btn primary">Request a Consultation</a>
     </nav>
   </div>
@@ -229,7 +229,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   <div class="wrap">
     <div class="salesHead">
       <div><div class="eyebrow">For Shoppers</div><h2>Upcoming Sales</h2></div>
-      <p>Dates, locations and details for each sale are posted here. Want a heads-up? <a href="#updates">Get sale notices by email.</a></p>
+      <p>Dates, locations and details for each sale are posted here. Want a heads-up? <a href="#updates">Join our email list.</a></p>
     </div>
     <div class="saleList" id="saleList" aria-live="polite"></div>
   </div>
@@ -243,8 +243,8 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
     <div class="aboutCopy">
       <div class="eyebrow">About</div>
       <h2>Meet Brenda Price</h2>
-      <p>Since 2010, Brenda Price has helped Metro Detroit families sell the contents of a home, whether they are downsizing, moving or settling a loved one&rsquo;s estate.</p>
-      <p>Brenda works directly with each family, from the first conversation to the last day of the sale. Regular estate-sale shoppers remember a company&rsquo;s name and how it does business, and Brenda has built 313 Estate Sales on earning that trust.</p>
+      <p>Brenda has been running estate sales in Detroit and the surrounding communities for more than 15 years.</p>
+      <p>Regular estate-sale shoppers remember a company&rsquo;s name and how it does business. Brenda has built 313 Estate Sales on earning that trust, with families and shoppers alike.</p>
       <p class="review">Brenda: please correct or add anything about your background and how you work</p>
     </div>
   </div>
@@ -252,7 +252,6 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 
 <section class="why">
   <div class="wrap center">
-    <div class="eyebrow">For Families</div>
     <h2>Why Have an Estate Sale?</h2>
     <p class="lead">An estate sale turns a houseful of belongings into a single, organized event, usually over a few days, with the contents sold where they are.</p>
     <div class="whyGrid">
@@ -268,7 +267,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   <div class="wrap serviceWrap">
     <div class="serviceIntro">
       <h2>Estate Sale Services</h2>
-      <p>Brenda handles the estate sale from start to finish and works directly with the family along the way.</p>
+      <p>Everything an estate sale needs, handled from start to finish.</p>
       <p><span class="review">Brenda: please confirm these services and wording</span></p>
     </div>
     <ul class="serviceList">
@@ -306,9 +305,8 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 <section class="signup" id="updates">
   <div class="wrap signupGrid">
     <div>
-      <div class="eyebrow">For Shoppers</div>
-      <h2>Get Upcoming Sale Notices</h2>
-      <p>Be the first to know when a new 313 Estate Sales event is posted.</p>
+      <h2>Join Our Email List</h2>
+      <p>Get an email when a new sale is posted.</p>
     </div>
     <form id="signupForm" novalidate>
       <label>First name<input name="first" type="text" autocomplete="given-name"></label>
@@ -382,7 +380,7 @@ function saleCard(s,example){
     <p>${esc(s.desc)}</p>${btn}</div></article>`;
 }
 const EMPTY = `<div class="emptyState"><img src="logo.png" alt="" width="84" height="84"><div>
-  <h3>No sales are posted right now.</h3><p>New sales are added here as they&rsquo;re scheduled. <a href="#updates">Sign up for sale notices</a> and you&rsquo;ll hear about the next one.</p></div></div>`;
+  <h3>No sales are posted right now.</h3><p>New sales are added here as they&rsquo;re scheduled. <a href="#updates">Join our email list</a> to hear about the next one.</p></div></div>`;
 
 async function loadSales(){
   const list = document.getElementById("saleList");
@@ -432,10 +430,10 @@ function wire(formEl, build){
 }
 wire(document.getElementById("consultForm"), f=>({url:CONSULT_FORM.url,
   data:{[CONSULT_FORM.name]:f.name.value.trim(),[CONSULT_FORM.email]:f.email.value.trim(),[CONSULT_FORM.city]:f.city.value.trim(),[CONSULT_FORM.details]:f.details.value.trim()},
-  ok:"Thank you. Your request was sent, and Brenda will be in touch by email."}));
+  ok:"Thank you. Your request was sent, and Brenda will be in touch."}));
 wire(document.getElementById("signupForm"), f=>({url:SIGNUP_FORM.url,
   data:{[SIGNUP_FORM.first]:f.first.value.trim(),[SIGNUP_FORM.last]:f.last.value.trim(),[SIGNUP_FORM.email]:f.email.value.trim(),[SIGNUP_FORM.optin]:SIGNUP_FORM.optinValue},
-  ok:"You're on the list. We'll email you when the next sale is posted."}));
+  ok:"You're on the list. Watch your inbox for the next sale."}));
 </script>
 </body>
 </html>
