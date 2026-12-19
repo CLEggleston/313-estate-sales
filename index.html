@@ -69,8 +69,9 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .heroImg::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--green);border-radius:6px}
 
 /* Sales */
-.salesHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.salesHead p{margin:0;max-width:440px}
+.salesHead{margin-bottom:28px}
+.salesHead h2{margin-bottom:10px}
+.salesHead p{margin:0;max-width:620px}
 .saleList{display:grid;gap:22px}
 .sale{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .sale .ph{background:var(--tint);min-height:200px}
@@ -102,7 +103,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .card .num{font:700 15px/1 var(--serif);color:var(--green2);margin-bottom:14px;display:block}
 
 /* Services */
-.services{border-top:1px solid var(--line)}
+.services{background:#fff}
 .serviceWrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .serviceIntro p{max-width:420px}
 .serviceList{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -228,8 +229,9 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 <section id="sales">
   <div class="wrap">
     <div class="salesHead">
-      <div><div class="eyebrow">For Shoppers</div><h2>Upcoming Sales</h2></div>
-      <p>Dates, locations and details for each sale are posted here. Want a heads-up? <a href="#updates">Join our email list.</a></p>
+      <div class="eyebrow">For Shoppers</div>
+      <h2>Upcoming Sales</h2>
+      <p>Dates, locations and details for each sale are posted here. To hear about new sales as soon as they&rsquo;re announced, <a href="#updates">join our email list</a>.</p>
     </div>
     <div class="saleList" id="saleList" aria-live="polite"></div>
   </div>
@@ -250,24 +252,11 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   </div>
 </section>
 
-<section class="why">
-  <div class="wrap center">
-    <h2>Why Have an Estate Sale?</h2>
-    <p class="lead">An estate sale turns a houseful of belongings into a single, organized event, usually over a few days, with the contents sold where they are.</p>
-    <div class="whyGrid">
-      <div class="card"><h3>Downsizing</h3><p>Moving to a smaller home and keeping only what fits the next chapter.</p></div>
-      <div class="card"><h3>Moving</h3><p>Selling the furniture and household items that won&rsquo;t make the move.</p></div>
-      <div class="card"><h3>Settling an Estate</h3><p>Handling the contents of a home after the loss of a loved one.</p></div>
-      <div class="card"><h3>Preparing a Home for Sale</h3><p>Clearing the house so it&rsquo;s ready to list.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="services" id="services">
   <div class="wrap serviceWrap">
     <div class="serviceIntro">
       <h2>Estate Sale Services</h2>
-      <p>Everything an estate sale needs, handled from start to finish.</p>
+      <p>Whether you&rsquo;re downsizing, moving, preparing a house for sale or settling a loved one&rsquo;s estate, Brenda handles the sale from start to finish.</p>
       <p><span class="review">Brenda: please confirm these services and wording</span></p>
     </div>
     <ul class="serviceList">
