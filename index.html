@@ -73,8 +73,29 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .salesHead p{margin:0;max-width:620px}
 .saleList{display:grid;gap:22px}
 .sale{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.sale .ph{background:var(--tint);min-height:200px}
+.sale .ph{background:var(--tint);min-height:200px;position:relative;overflow:hidden}
 .sale .ph img{width:100%;height:100%;object-fit:cover}
+.sale .ph.galleryTrigger{cursor:pointer}
+.sale .ph.galleryTrigger img{transition:transform .2s ease,filter .2s ease}
+.sale .ph.galleryTrigger:hover img{transform:scale(1.015);filter:brightness(.96)}
+.photoBadge{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(15,17,16,.88);color:#fff;border-radius:999px;padding:7px 11px;font:600 14px/1.2 var(--sans);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.photoBadge::before{content:"▧";margin-right:6px}
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(9,12,10,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightboxDialog{position:relative;width:min(1100px,100%);height:min(820px,92vh);display:grid;grid-template-rows:1fr auto;gap:12px}
+.lightboxStage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.lightboxStage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lightboxClose,.lightboxNav{position:absolute;border:0;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.lightboxClose{top:0;right:0;width:44px;height:44px;border-radius:50%;font-size:26px}
+.lightboxNav{top:50%;transform:translateY(-50%);width:48px;height:56px;border-radius:6px;font-size:30px}
+.lightboxPrev{left:0}.lightboxNext{right:0}
+.lightboxMeta{text-align:center;color:#fff;font:600 15px/1.3 var(--sans)}
+@media (max-width:640px){
+  .lightbox{padding:12px}
+  .lightboxDialog{height:94vh}
+  .lightboxNav{width:42px;height:52px}
+  .photoBadge{right:8px;bottom:8px;font-size:13px;padding:6px 9px}
+}
 .sale .body{padding:26px 28px}
 .sale .when{font:700 15px/1.3 var(--sans);color:var(--green2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .sale h3{font-size:24px;font-weight:400;margin-bottom:4px}
@@ -345,6 +366,18 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   </div>
 </footer>
 
+<div class="lightbox" id="saleLightbox" role="dialog" aria-modal="true" aria-label="Sale photo gallery" aria-hidden="true">
+  <div class="lightboxDialog">
+    <div class="lightboxStage">
+      <img id="lightboxImg" src="" alt="">
+      <button class="lightboxClose" id="lightboxClose" type="button" aria-label="Close photo gallery">&times;</button>
+      <button class="lightboxNav lightboxPrev" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="lightboxNav lightboxNext" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div class="lightboxMeta" id="lightboxMeta"></div>
+  </div>
+</div>
+
 <script>
 /* ===== Settings ===== */
 // Review mode: shows an example sale when no live sales are available. Set to false at launch.
@@ -378,14 +411,24 @@ if(!REVIEW_MODE) document.querySelectorAll(".review,.review-only").forEach(el=>e
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//i.test(u||"") && !/example\.com/i.test(u) ? u : "";
 function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
-function driveImage(v){const m=String(v||"").match(/[?&]id=([\w-]+)|\/d\/([\w-]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]||m[2]}&sz=w1200`:""}
+function driveImages(v){
+  const text=String(v||""), ids=[];
+  const re=/(?:[?&]id=|\/d\/)([\w-]+)/g; let m;
+  while((m=re.exec(text))) if(!ids.includes(m[1])) ids.push(m[1]);
+  return ids.map(id=>`https://drive.google.com/thumbnail?id=${id}&sz=w1600`);
+}
 function toDate(s){const m=String(s||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],m[1]-1,+m[2]):null}
 function fmtRange(a,b){const o={weekday:"short",month:"short",day:"numeric"};if(!a)return "Dates coming soon";if(!b||+a==+b)return a.toLocaleDateString("en-US",{...o,year:"numeric"});return a.toLocaleDateString("en-US",o)+" – "+b.toLocaleDateString("en-US",{...o,year:"numeric"})}
 
 function saleCard(s,example){
-  const img = s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  const imgs = Array.isArray(s.images) ? s.images : (s.image ? [s.image] : []);
+  const gallery = imgs.length > 1;
+  const img = imgs[0] ? `<img src="${esc(imgs[0])}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  const badge = gallery ? `<span class="photoBadge">View ${imgs.length} photos</span>` : "";
+  const phClass = gallery ? "ph galleryTrigger" : "ph";
+  const phAttrs = gallery ? ` role="button" tabindex="0" aria-label="View ${imgs.length} photos for ${esc(s.title)}" data-images="${encodeURIComponent(JSON.stringify(imgs))}" data-title="${esc(s.title)}"` : "";
   const btn = s.url ? `<a class="btn primary" href="${esc(s.url)}" target="_blank" rel="noopener">View Sale Details</a>` : "";
-  return `<article class="sale"><div class="ph">${img}</div><div class="body">
+  return `<article class="sale"><div class="${phClass}"${phAttrs}>${img}${badge}</div><div class="body">
     ${example?'<div class="exampleLabel"><span class="review">Example listing: you&rsquo;ll add real sales with the Add a Sale form</span></div>':""}
     <div class="when">${esc(fmtRange(s.start,s.end))}</div><h3>${esc(s.title)}</h3><div class="city">${esc(s.city)}</div>${s.hours?`<div class="hours">${esc(s.hours)}</div>`:""}
     <p>${esc(s.desc)}</p>${btn}</div></article>`;
@@ -420,7 +463,7 @@ async function loadSales(){
     const rows = parseCSV(await r.text()).slice(1);
     const today = new Date(); today.setHours(0,0,0,0);
     // Columns: Sale name, Neighborhood/city, First day, Last day, Hours, About, Listing link, Photos
-    sales = rows.filter(c=>c[0] && c[0].trim()).map(c=>({title:c[0],city:c[1],start:toDate(c[2]),end:toDate(c[3]),hours:c[4],desc:c[5],url:safeUrl(c[6]),image:driveImage(c[7])}))
+    sales = rows.filter(c=>c[0] && c[0].trim()).map(c=>({title:c[0],city:c[1],start:toDate(c[2]),end:toDate(c[3]),hours:c[4],desc:c[5],url:safeUrl(c[6]),images:driveImages(c[7])}))
                 .filter(s=>!(s.end||s.start) || (s.end||s.start) >= today)
                 .filter(s=>!/^sample/i.test(s.title))
                 .sort((a,b)=>(a.start?+a.start:Infinity)-(b.start?+b.start:Infinity));
@@ -429,11 +472,46 @@ async function loadSales(){
   if(sales.length){ showSales(list, sales); return; }
   if(REVIEW_MODE){
     list.innerHTML = saleCard({title:"Sample Bagley Estate Sale",city:"Bagley, Detroit",start:new Date(2027,0,15),end:new Date(2027,0,17),
-      hours:"Fri & Sat 10am to 4pm",desc:"Mid-century furniture, fine china, vintage jewelry, tools and a full house of household goods.",image:"hero.jpg",url:""},true)
+      hours:"Fri & Sat 10am to 4pm",desc:"Mid-century furniture, fine china, vintage jewelry, tools and a full house of household goods.",images:["hero.jpg"],url:""},true)
       + `<p style="margin:8px 0 0"><span class="review">When no sale is posted, visitors see this instead:</span></p>` + EMPTY;
   } else list.innerHTML = EMPTY;
 }
 loadSales();
+
+/* ===== Sale photo gallery ===== */
+const lightbox=document.getElementById("saleLightbox"), lightboxImg=document.getElementById("lightboxImg"),
+      lightboxMeta=document.getElementById("lightboxMeta"), lightboxPrev=document.getElementById("lightboxPrev"),
+      lightboxNext=document.getElementById("lightboxNext"), lightboxClose=document.getElementById("lightboxClose");
+let galleryImages=[], galleryIndex=0, galleryTitle="";
+function renderGallery(){
+  if(!galleryImages.length)return;
+  lightboxImg.src=galleryImages[galleryIndex];
+  lightboxImg.alt=`${galleryTitle}, photo ${galleryIndex+1} of ${galleryImages.length}`;
+  lightboxMeta.textContent=`${galleryIndex+1} of ${galleryImages.length}`;
+  const many=galleryImages.length>1; lightboxPrev.hidden=!many; lightboxNext.hidden=!many;
+}
+function openGallery(el){
+  try{galleryImages=JSON.parse(decodeURIComponent(el.dataset.images||"[]"))}catch(e){galleryImages=[]}
+  if(galleryImages.length<2)return;
+  galleryTitle=el.dataset.title||"Sale"; galleryIndex=0; renderGallery();
+  lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; lightboxClose.focus();
+}
+function closeGallery(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+document.addEventListener("click",e=>{const el=e.target.closest(".galleryTrigger");if(el)openGallery(el)});
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && document.activeElement?.classList.contains("galleryTrigger")){e.preventDefault();openGallery(document.activeElement)}
+  if(!lightbox.classList.contains("open"))return;
+  if(e.key==="Escape")closeGallery();
+  if(e.key==="ArrowLeft"){galleryIndex=(galleryIndex-1+galleryImages.length)%galleryImages.length;renderGallery()}
+  if(e.key==="ArrowRight"){galleryIndex=(galleryIndex+1)%galleryImages.length;renderGallery()}
+});
+lightboxClose.addEventListener("click",closeGallery);
+lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeGallery()});
+lightboxPrev.addEventListener("click",()=>{galleryIndex=(galleryIndex-1+galleryImages.length)%galleryImages.length;renderGallery()});
+lightboxNext.addEventListener("click",()=>{galleryIndex=(galleryIndex+1)%galleryImages.length;renderGallery()});
+let touchX=0;
+lightbox.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+lightbox.addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-touchX;if(Math.abs(d)>45&&galleryImages.length>1){galleryIndex=(galleryIndex+(d<0?1:-1)+galleryImages.length)%galleryImages.length;renderGallery()}},{passive:true});
 
 /* ===== Form submissions (to Google Forms) ===== */
 function wire(formEl, build){
