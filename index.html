@@ -81,6 +81,9 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .sale .city{font-weight:600;color:var(--ink);margin-bottom:4px}
 .sale .hours{color:var(--green2);margin-bottom:10px}
 .sale p{margin:0 0 18px}
+.sale[hidden]{display:none}
+.moreWrap{text-align:center;margin-top:28px}
+.moreWrap .btn{min-width:240px}
 .emptyState{border:1px solid var(--line);border-radius:10px;padding:30px;display:flex;gap:24px;align-items:center;background:#fff}
 .emptyState img{width:84px;height:84px;flex:0 0 auto}
 .emptyState h3{font-weight:400;font-size:23px;margin-bottom:4px}
@@ -390,6 +393,24 @@ function saleCard(s,example){
 const EMPTY = `<div class="emptyState"><img src="logo.png" alt="" width="84" height="84"><div>
   <h3>No sales are posted right now.</h3><p>New sales are added here as they&rsquo;re scheduled. <a href="#updates">Join our email list</a> to hear about the next one.</p></div></div>`;
 
+const FIRST_SHOWN = 3, SHOW_MORE = 6;
+function showSales(list, sales){
+  list.innerHTML = sales.map(s=>saleCard(s,false)).join("");
+  const cards = [...list.querySelectorAll(".sale")];
+  cards.forEach((c,i)=>{ c.tabIndex = -1; if(i >= FIRST_SHOWN) c.hidden = true; });
+  if(cards.length <= FIRST_SHOWN) return;
+  const wrap = document.createElement("div"); wrap.className = "moreWrap";
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn";
+  const label = () => { const left = cards.filter(c=>c.hidden).length; b.textContent = `Show more sales (${left} more)`; };
+  b.addEventListener("click", () => {
+    const next = cards.filter(c=>c.hidden).slice(0, SHOW_MORE);
+    next.forEach(c=>c.hidden = false);
+    if(next[0]) next[0].focus({preventScroll:true});
+    if(!cards.some(c=>c.hidden)) wrap.remove(); else label();
+  });
+  label(); wrap.appendChild(b); list.after(wrap);
+}
+
 async function loadSales(){
   const list = document.getElementById("saleList");
   let sales = [];
@@ -405,7 +426,7 @@ async function loadSales(){
                 .sort((a,b)=>(a.start?+a.start:Infinity)-(b.start?+b.start:Infinity));
   }catch(e){ /* Feed not reachable: fall through to empty state */ }
 
-  if(sales.length){ list.innerHTML = sales.map(s=>saleCard(s,false)).join(""); return; }
+  if(sales.length){ showSales(list, sales); return; }
   if(REVIEW_MODE){
     list.innerHTML = saleCard({title:"Sample Bagley Estate Sale",city:"Bagley, Detroit",start:new Date(2027,0,15),end:new Date(2027,0,17),
       hours:"Fri & Sat 10am to 4pm",desc:"Mid-century furniture, fine china, vintage jewelry, tools and a full house of household goods.",image:"hero.jpg",url:""},true)
