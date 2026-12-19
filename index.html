@@ -24,7 +24,7 @@ body{margin:0;background:var(--white);color:var(--text);font:400 18px/1.6 var(--
 img{max-width:100%;display:block}
 a{color:var(--green)}
 h1,h2,h3{font-family:var(--serif);color:var(--green);font-weight:400;margin:0}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.2;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin-bottom:14px}
 h3{font-size:21px;line-height:1.3;font-weight:700}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
@@ -65,7 +65,7 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .hero p.lead{margin:20px 0 30px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .heroImg{position:relative;max-width:620px;justify-self:end;width:100%}
-.heroImg img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;position:relative;z-index:1}
+.heroImg img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;position:relative;z-index:1}
 .heroImg::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--green);border-radius:6px}
 
 /* Sales */
@@ -188,7 +188,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 </head>
 <body>
 
-<div class="reviewBar review-only">Client review version &middot; Items marked like <span class="review">this</span> are waiting on Brenda</div>
+<div class="reviewBar review-only">Brenda, this is your review version. Items marked like <span class="review">this</span> need your input.</div>
 
 <header>
   <div class="wrap nav">
@@ -240,14 +240,14 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 <section class="about" id="about">
   <div class="wrap aboutGrid">
     <div class="photo" role="img" aria-label="Photo of Brenda Price coming soon">
-      <div><strong>Brenda Price</strong><span>Proprietor</span><p class="review">Brenda&rsquo;s photo goes here</p></div>
+      <div><strong>Brenda Price</strong><span>Proprietor</span><p class="review">Your photo goes here</p></div>
     </div>
     <div class="aboutCopy">
       <div class="eyebrow">About</div>
       <h2>Meet Brenda Price</h2>
       <p>Brenda has been running estate sales in Detroit and the surrounding communities for more than 15 years.</p>
-      <p>Regular estate-sale shoppers know the 313 name, and Brenda runs every sale with that reputation in mind.</p>
-      <p class="review">Brenda: please correct or add anything about your background and how you work</p>
+      <p>For most of those years, families found her by name and by word of mouth. 313 Estate Sales is her new business name, with the same hands-on approach.</p>
+      <p class="review">Please correct or add anything about your background and how you work</p>
     </div>
   </div>
 </section>
@@ -256,14 +256,14 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   <div class="wrap serviceWrap">
     <div class="serviceIntro">
       <h2>Estate Sale Services</h2>
-      <p>Whether you&rsquo;re downsizing, moving, preparing a house for sale or settling a loved one&rsquo;s estate, Brenda handles the sale from start to finish.</p>
-      <p><span class="review">Brenda: please confirm these services and wording</span></p>
+      <p>Whether you&rsquo;re downsizing, moving, preparing a house for sale or settling a loved one&rsquo;s estate, we handle the sale from start to finish.</p>
+      <p><span class="review">Please confirm these services and wording</span></p>
     </div>
     <ul class="serviceList">
       <li><h3>Sorting &amp; Setup</h3><p>The home&rsquo;s contents are sorted, organized and arranged for the sale.</p></li>
       <li><h3>Pricing</h3><p>Items are researched and priced for the estate-sale market.</p></li>
       <li><h3>Advertising</h3><p>Each sale is promoted so shoppers know when and where to come.</p></li>
-      <li><h3>Sale-Day Management</h3><p>Brenda runs the sale on site and keeps the family informed.</p></li>
+      <li><h3>Sale-Day Management</h3><p>We run the sale on site and keep the family informed.</p></li>
     </ul>
   </div>
 </section>
@@ -273,10 +273,10 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
     <div>
       <div class="eyebrow">For Families</div>
       <h2>Request a Consultation</h2>
-      <p>Tell us a little about the home and what you need. Brenda will follow up to talk through next steps.</p>
+      <p>Tell us a little about the home and what you need. We&rsquo;ll follow up to talk through next steps.</p>
       <ul class="contactList">
-        <li><strong>Email</strong><span class="review">Brenda&rsquo;s email address</span></li>
-        <li><strong>Facebook</strong><span class="review">Brenda&rsquo;s Facebook page link</span></li>
+        <li><strong>Email</strong><span class="review">Your email address</span></li>
+        <li><strong>Facebook</strong><span class="review">Your Facebook page link</span></li>
       </ul>
     </div>
     <form id="consultForm" novalidate>
@@ -364,7 +364,7 @@ function saleCard(s,example){
   const img = s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy" onerror="this.remove()">` : "";
   const btn = s.url ? `<a class="btn primary" href="${esc(s.url)}" target="_blank" rel="noopener">View Sale Details</a>` : "";
   return `<article class="sale"><div class="ph">${img}</div><div class="body">
-    ${example?'<div class="exampleLabel"><span class="review">Example listing: Brenda adds real sales in her Google Sheet</span></div>':""}
+    ${example?'<div class="exampleLabel"><span class="review">Example listing: you&rsquo;ll add real sales in your Google Sheet</span></div>':""}
     <div class="when">${esc(fmtRange(s.start,s.end))}</div><h3>${esc(s.title)}</h3><div class="city">${esc(s.city)}</div>
     <p>${esc(s.desc)}</p>${btn}</div></article>`;
 }
@@ -419,7 +419,7 @@ function wire(formEl, build){
 }
 wire(document.getElementById("consultForm"), f=>({url:CONSULT_FORM.url,
   data:{[CONSULT_FORM.name]:f.name.value.trim(),[CONSULT_FORM.email]:f.email.value.trim(),[CONSULT_FORM.city]:f.city.value.trim(),[CONSULT_FORM.details]:f.details.value.trim()},
-  ok:"Thank you. Your request was sent, and Brenda will be in touch."}));
+  ok:"Thank you. Your request was sent, and we&rsquo;ll be in touch."}));
 wire(document.getElementById("signupForm"), f=>({url:SIGNUP_FORM.url,
   data:{[SIGNUP_FORM.first]:f.first.value.trim(),[SIGNUP_FORM.last]:f.last.value.trim(),[SIGNUP_FORM.email]:f.email.value.trim(),[SIGNUP_FORM.optin]:SIGNUP_FORM.optinValue},
   ok:"You're on the list. Watch your inbox for the next sale."}));
