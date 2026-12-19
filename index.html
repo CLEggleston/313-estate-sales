@@ -377,7 +377,7 @@ const safeUrl = u => /^https:\/\//i.test(u||"") && !/example\.com/i.test(u) ? u 
 function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
 function driveImage(v){const m=String(v||"").match(/[?&]id=([\w-]+)|\/d\/([\w-]+)/);return m?`https://drive.google.com/thumbnail?id=${m[1]||m[2]}&sz=w1200`:""}
 function toDate(s){const m=String(s||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],m[1]-1,+m[2]):null}
-function fmtRange(a,b){const o={weekday:"short",month:"short",day:"numeric"};if(!a)return "";if(!b||+a==+b)return a.toLocaleDateString("en-US",{...o,year:"numeric"});return a.toLocaleDateString("en-US",o)+" – "+b.toLocaleDateString("en-US",{...o,year:"numeric"})}
+function fmtRange(a,b){const o={weekday:"short",month:"short",day:"numeric"};if(!a)return "Dates coming soon";if(!b||+a==+b)return a.toLocaleDateString("en-US",{...o,year:"numeric"});return a.toLocaleDateString("en-US",o)+" – "+b.toLocaleDateString("en-US",{...o,year:"numeric"})}
 
 function saleCard(s,example){
   const img = s.image ? `<img src="${esc(s.image)}" alt="" loading="lazy" onerror="this.remove()">` : "";
@@ -402,7 +402,7 @@ async function loadSales(){
     sales = rows.filter(c=>c[0] && c[0].trim()).map(c=>({title:c[0],city:c[1],start:toDate(c[2]),end:toDate(c[3]),hours:c[4],desc:c[5],url:safeUrl(c[6]),image:driveImage(c[7])}))
                 .filter(s=>!(s.end||s.start) || (s.end||s.start) >= today)
                 .filter(s=>!/^sample/i.test(s.title))
-                .sort((a,b)=>(a.start||0)-(b.start||0));
+                .sort((a,b)=>(a.start?+a.start:Infinity)-(b.start?+b.start:Infinity));
   }catch(e){ /* Feed not reachable: fall through to empty state */ }
 
   if(sales.length){ list.innerHTML = sales.map(s=>saleCard(s,false)).join(""); return; }
