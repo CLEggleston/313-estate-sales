@@ -405,7 +405,7 @@ async function loadSales(){
 
   if(sales.length){ list.innerHTML = sales.map(s=>saleCard(s,false)).join(""); return; }
   if(REVIEW_MODE){
-    list.innerHTML = saleCard({title:"Sample Birmingham Estate Sale",city:"Birmingham, MI",start:new Date(2027,0,15),end:new Date(2027,0,17),
+    list.innerHTML = saleCard({title:"Sample Detroit Estate Sale",city:"Detroit, MI",start:new Date(2027,0,15),end:new Date(2027,0,17),
       desc:"Mid-century furniture, fine china, vintage jewelry, tools and a full house of household goods.",image:"hero.jpg",url:""},true)
       + `<p style="margin:8px 0 0"><span class="review">When no sale is posted, visitors see this instead:</span></p>` + EMPTY;
   } else list.innerHTML = EMPTY;
