@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>313 Estate Sales | Serving Metro Detroit Since 2010</title>
-<meta name="description" content="313 Estate Sales helps Metro Detroit families with full-service estate sales. Led by Brenda Price, Proprietor, since 2010.">
+<meta name="description" content="313 Estate Sales helps families in Detroit and the metro area with full-service estate sales. Led by Brenda Price, Proprietor, since 2010.">
 <meta name="theme-color" content="#044225">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -103,8 +103,12 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 
 /* Services */
 .services{border-top:1px solid var(--line)}
-.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
-.serviceGrid .card{border-left:4px solid var(--green)}
+.serviceWrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.serviceIntro p{max-width:420px}
+.serviceList{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.serviceList li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.serviceList h3{font-size:19px}
+.serviceList p{margin:0}
 
 /* Consultation */
 .consult{background:var(--green);color:#E8EFEB}
@@ -148,6 +152,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .heroGrid,.consultGrid,.signupGrid{grid-template-columns:1fr;gap:40px}
   .heroImg{justify-self:start;max-width:none;width:calc(100% - 16px)}
   .aboutGrid{grid-template-columns:260px 1fr;gap:36px}
+  .serviceWrap{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:860px){
   .menuBtn{display:flex}
@@ -172,7 +177,8 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .emptyState{flex-direction:column;align-items:flex-start;padding:24px}
   .aboutGrid{grid-template-columns:1fr;gap:28px}
   .photo{max-width:280px;aspect-ratio:1}
-  .whyGrid,.serviceGrid{grid-template-columns:1fr}
+  .whyGrid{grid-template-columns:1fr}
+  .serviceList li{grid-template-columns:1fr;gap:4px}
   form,.signup form{grid-template-columns:1fr;padding:22px}
   form .btn{width:100%}
   .footNav{margin-left:0}
@@ -206,8 +212,8 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   <div class="wrap heroGrid">
     <div>
       <div class="eyebrow">Serving Metro Detroit</div>
-      <h1>Helping Metro Detroit Families with Estate Sales Since 2010</h1>
-      <p class="lead">From sorting and pricing to advertising and sale day, 313 Estate Sales handles the work so your family can focus on what comes next.</p>
+      <h1>Helping Families in Detroit and the Metro Area with Estate Sales Since 2010</h1>
+      <p class="lead">Brenda Price works directly with each family, from setup through the last day of the sale.</p>
       <div class="btns">
         <a class="btn primary" href="#sales">View Upcoming Sales</a>
         <a class="btn" href="#contact">Request a Consultation</a>
@@ -259,17 +265,18 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 </section>
 
 <section class="services" id="services">
-  <div class="wrap center">
-    <div class="eyebrow">Services</div>
-    <h2>Estate Sale Services</h2>
-    <p class="lead">A full-service estate sale, managed from start to finish.</p>
-    <div class="serviceGrid">
-      <div class="card"><span class="num">01</span><h3>Sorting &amp; Setup</h3><p>The home&rsquo;s contents are sorted, organized and arranged so shoppers can see what&rsquo;s available.</p></div>
-      <div class="card"><span class="num">02</span><h3>Research &amp; Pricing</h3><p>Items are researched and priced for the estate-sale market.</p></div>
-      <div class="card"><span class="num">03</span><h3>Advertising</h3><p>Each sale is promoted to 313 Estate Sales shoppers and posted where buyers look for sales.</p></div>
-      <div class="card"><span class="num">04</span><h3>Sale-Day Management</h3><p>Brenda runs the sale on site and keeps the family informed throughout.</p></div>
+  <div class="wrap serviceWrap">
+    <div class="serviceIntro">
+      <h2>Estate Sale Services</h2>
+      <p>Brenda handles the estate sale from start to finish and works directly with the family along the way.</p>
+      <p><span class="review">Brenda: please confirm these services and wording</span></p>
     </div>
-    <p style="margin-top:22px"><span class="review">Brenda: please confirm these services and wording</span></p>
+    <ul class="serviceList">
+      <li><h3>Sorting &amp; Setup</h3><p>The home&rsquo;s contents are sorted, organized and arranged for the sale.</p></li>
+      <li><h3>Pricing</h3><p>Items are researched and priced for the estate-sale market.</p></li>
+      <li><h3>Advertising</h3><p>Each sale is promoted so shoppers know when and where to come.</p></li>
+      <li><h3>Sale-Day Management</h3><p>Brenda runs the sale on site and keeps the family informed.</p></li>
+    </ul>
   </div>
 </section>
 
