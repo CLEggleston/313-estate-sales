@@ -168,8 +168,12 @@ textarea{resize:vertical;min-height:130px}
 
 /* Signup */
 .signup{background:var(--tint)}
-.signupGrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.signupGrid{display:grid;grid-template-columns:.65fr 1.35fr;gap:48px;align-items:center}
+.signup{padding:56px 0}
 .signup form{box-shadow:none;border:1px solid var(--line);grid-template-columns:1fr 1fr}
+.signup .signupForm{grid-template-columns:1fr 1fr 1.4fr;gap:16px;padding:26px 28px}
+.sfFoot{display:flex;align-items:center;justify-content:space-between;gap:16px 24px}
+.sfFoot .btn{flex:0 0 auto}
 
 /* Footer */
 footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
@@ -187,6 +191,7 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .heroGrid,.signupGrid{grid-template-columns:1fr;gap:40px}
   .consultHead{grid-template-columns:1fr;align-items:start}
   .cfFields{grid-template-columns:1fr}
+  .signupGrid{gap:24px}
   .heroImg{justify-self:start;max-width:none;width:100%}
   .aboutGrid{grid-template-columns:260px 1fr;gap:36px}
   .serviceWrap{grid-template-columns:1fr;gap:28px}
@@ -212,7 +217,11 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .emptyState img{width:56px;height:56px}
   .photo{width:200px;max-width:none;aspect-ratio:4/5}
   .serviceList li{padding:16px 0}
-  .signupGrid{gap:24px}
+  .signupGrid{gap:20px}
+  .signup{padding:40px 0}
+  .signup .signupForm{grid-template-columns:1fr 1fr;padding:22px}
+  .sfEmail{grid-column:1/-1}
+  .sfFoot{flex-direction:column;align-items:stretch}
   .consult{padding:40px 0}
   .consultHead{margin-bottom:22px;gap:16px}
   .cfFields{grid-template-columns:1fr}
@@ -359,13 +368,15 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
       <h2>Join Our Email List</h2>
       <p>Get an email when a new sale is posted.</p>
     </div>
-    <form id="signupForm" novalidate>
+    <form id="signupForm" class="signupForm" novalidate>
       <label>First name<input name="first" type="text" autocomplete="given-name"></label>
       <label>Last name<input name="last" type="text" autocomplete="family-name"></label>
-      <label class="full">Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-      <label class="check full"><input name="optin" type="checkbox" required> Yes, I&rsquo;d like to receive updates about upcoming 313 Estate Sales events.</label>
+      <label class="sfEmail">Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="full"><button type="submit" class="btn primary">Sign Up</button></div>
+      <div class="sfFoot full">
+        <label class="check"><input name="optin" type="checkbox" required> Yes, I&rsquo;d like to receive updates about upcoming 313 Estate Sales events.</label>
+        <button type="submit" class="btn primary">Sign Up</button>
+      </div>
       <p class="formMsg" role="status"></p>
     </form>
   </div>
