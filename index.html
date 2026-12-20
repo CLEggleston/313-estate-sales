@@ -139,8 +139,10 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .consult{background:var(--green);color:#E8EFEB}
 .consult h2,.consult .eyebrow{color:#fff}
 .consult .eyebrow{opacity:.8}
-.consultGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.contactList{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.consult{padding:56px 0}
+.consultHead{display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:end;margin-bottom:28px}
+.consultHead p{margin:0;max-width:600px}
+.contactList{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .contactList li{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .contactList strong{color:#fff;min-width:84px}
 .consult .review{background:#fff}
@@ -153,6 +155,14 @@ textarea{resize:vertical;min-height:130px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:0 0 auto;accent-color:var(--green)}
 .formMsg{grid-column:1/-1;margin:0;font-weight:600;display:none}
+.consultForm{grid-template-columns:1fr 1.3fr;grid-template-areas:"fields msg" "foot msg";gap:20px 28px;align-items:stretch}
+.cfFields{grid-area:fields;grid-template-columns:1fr 1fr}
+.cfFields label:last-child{grid-column:1/-1}.cfMsg{grid-area:msg}.cfFoot{grid-area:foot}
+.cfFields{display:grid;gap:16px}
+.cfMsg{display:flex;flex-direction:column;gap:6px}
+.cfMsg textarea{flex:1;min-height:120px}
+.cfFoot{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px}
+::placeholder{color:#7C8781;opacity:1}
 .formMsg.ok{display:block;color:var(--green)}.formMsg.err{display:block;color:var(--accent)}
 .hp{position:absolute;left:-9999px}
 
@@ -174,7 +184,9 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 /* Tablet & phone */
 @media (max-width:980px){
   .whyGrid{grid-template-columns:repeat(2,1fr)}
-  .heroGrid,.consultGrid,.signupGrid{grid-template-columns:1fr;gap:40px}
+  .heroGrid,.signupGrid{grid-template-columns:1fr;gap:40px}
+  .consultHead{grid-template-columns:1fr;align-items:start}
+  .cfFields{grid-template-columns:1fr}
   .heroImg{justify-self:start;max-width:none;width:100%}
   .aboutGrid{grid-template-columns:260px 1fr;gap:36px}
   .serviceWrap{grid-template-columns:1fr;gap:28px}
@@ -200,8 +212,13 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
   .emptyState img{width:56px;height:56px}
   .photo{width:200px;max-width:none;aspect-ratio:4/5}
   .serviceList li{padding:16px 0}
-  .consultGrid,.signupGrid{gap:24px}
-  .contactList{margin-top:18px}
+  .signupGrid{gap:24px}
+  .consult{padding:40px 0}
+  .consultHead{margin-bottom:22px;gap:16px}
+  .cfFields{grid-template-columns:1fr}
+  .consultForm{grid-template-columns:1fr;grid-template-areas:"fields" "msg" "foot";gap:16px}
+  .cfMsg textarea{min-height:110px}
+  .cfFoot{align-items:stretch}
   .footNav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;width:100%}
   .sale .ph{aspect-ratio:16/10}
   .footNav a{padding:8px 0;display:inline-block}
@@ -311,24 +328,27 @@ footer{background:var(--ink);color:#C9D1CC;padding:44px 0 28px;font-size:16px}
 </section>
 
 <section class="consult" id="contact">
-  <div class="wrap consultGrid">
-    <div>
-      <div class="eyebrow">For Families</div>
-      <h2>Request a Consultation</h2>
-      <p>Tell us a little about the home and what you need. We&rsquo;ll follow up to talk through next steps.</p>
+  <div class="wrap">
+    <div class="consultHead">
+      <div>
+        <div class="eyebrow">For Families</div>
+        <h2>Request a Consultation</h2>
+        <p>Tell us a little about the home and what you need. We&rsquo;ll follow up to talk through next steps.</p>
+      </div>
       <ul class="contactList">
         <li><strong>Email</strong><span class="review">Your email address</span></li>
         <li><strong>Facebook</strong><span class="review">Your Facebook page link</span></li>
       </ul>
     </div>
-    <form id="consultForm" novalidate>
-      <label>Name<input name="name" type="text" autocomplete="name" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
-      <label class="full">City <small>(where the home is located)</small><input name="city" type="text" autocomplete="address-level2"></label>
-      <label class="full">Tell us about the sale <small>(type of home, timing, anything we should know)</small><textarea name="details" rows="5"></textarea></label>
+    <form id="consultForm" class="consultForm" novalidate>
+      <div class="cfFields">
+        <label>Name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label>City<input name="city" type="text" autocomplete="address-level2" placeholder="Where the home is located"></label>
+      </div>
+      <label class="cfMsg">Tell us about the sale<textarea name="details" rows="4" placeholder="Type of home, timing, anything we should know"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="full"><button type="submit" class="btn primary">Request a Consultation</button></div>
-      <p class="formMsg" role="status"></p>
+      <div class="cfFoot"><button type="submit" class="btn primary">Request a Consultation</button><p class="formMsg" role="status"></p></div>
     </form>
   </div>
 </section>
